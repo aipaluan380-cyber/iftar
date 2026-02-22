@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Приглашение</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to bottom,#f5d2b3,#f8e8d8);
+    font-family:Arial;
+}
+
+h2{
+    color:#a0144f;
+    text-align:center;
+}
+
+.buttons{
+    margin-top:20px;
+    display:flex;
+    gap:15px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.green{
+    background:#16a085;
+    color:white;
+}
+
+.red{
+    background:#d63031;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="text">Ауыз ашарға шақырасың ба мені Досым?</h2>
+
+<div class="buttons">
+    <button class="green" id="yesBtn">Әрине 👍</button>
+    <button class="red" id="noBtn">Жоқ</button>
+</div>
+
+<script>
+let noBtn = document.getElementById("noBtn");
+let yesBtn = document.getElementById("yesBtn");
+let text = document.getElementById("text");
+
+let redScale = 1;
+let greenScale = 1;
+let clickCount = 0;
+
+let phrases = [
+    "үйй неге?",
+    "қырсықпай шақырсай",
+    "ренжим шакырмасан",
+    "ренжидим"
+];
+
+noBtn.addEventListener("click", function(){
+
+    if(clickCount < phrases.length){
+        noBtn.innerHTML = phrases[clickCount];
+        clickCount++;
+    }
+
+    redScale -= 0.2;
+    greenScale += 0.2;
+
+    if(redScale < 0.3){
+        redScale = 0.3;
+    }
+
+    noBtn.style.transform = "scale(" + redScale + ")";
+    yesBtn.style.transform = "scale(" + greenScale + ")";
+});
+
+yesBtn.addEventListener("click", function(){
+    text.innerHTML = "е басе красавчик 😎🔥";
+});
+</script>
+
+</body>
+</html>
